@@ -1,0 +1,44 @@
+:host {
+	display: block;
+}
+
+.app-sidebar {
+	position: fixed;
+	left: 0;
+	top: 0;
+	height: 100vh;
+	width: 240px;
+	padding: 24px 14px;
+	background: #0b1220;
+	color: #d1d5db;
+	border-right: 1px solid rgba(255,255,255,0.03);
+	z-index: 60;
+}
+
+.sidebar-header {
+	font-weight: 700;
+	font-size: 18px;
+	color: #ffffff;
+	margin-bottom: 18px;
+}
+
+.menu-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.menu-item {
+	padding: 10px 12px;
+	border-radius: 8px;
+	margin-bottom: 8px;
+	cursor: pointer;
+	color: #cbd5e1;
+	display: block;
+	text-decoration: none;
+}
+
+.menu-item:hover {
+	background: rgba(255,255,255,0.02);
+	transform: translateX(6px);
+}

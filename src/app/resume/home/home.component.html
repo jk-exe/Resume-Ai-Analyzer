@@ -1,0 +1,124 @@
+<div class="ai-page">
+
+
+  <!-- HERO SECTION -->
+  <section class="upload-section">
+    <div class="upload-card">
+
+      <div class="hero-top">
+        <div>
+          <h1>AI Resume Analyzer</h1>
+          <p>Upload your resume and get AI-powered skill analysis instantly.</p>
+        </div>
+
+        <div class="score-box" *ngIf="matchedSkills.length || missingSkills.length">
+          <span>ATS Score</span>
+          <h2>{{ score }}%</h2>
+        </div>
+      </div>
+
+      <form [formGroup]="uploadForm">
+
+        <div class="upload-controls">
+
+          <label class="upload-btn" for="resumeInput">
+            <i class="fa-solid fa-upload"></i>
+            Upload Resume
+          </label>
+
+          <input
+            id="resumeInput"
+            type="file"
+            accept=".pdf,.doc,.docx"
+            hidden
+            (change)="onFileSelect($event)"
+          />
+
+          <select
+            class="job-select"
+            formControlName="jobId"
+            [(ngModel)]="selectedProfile">
+
+            <option value="" disabled selected>Select Job Profile</option>
+            <option value="{{ j.id }}" *ngFor="let j of jobs;">{{ j.job_name }}</option>
+
+          </select>
+
+          <button class="analyze-btn" type="button" (click)="submit()">
+            Analyze Resume
+          </button>
+
+        </div>
+
+        <div class="file-name" *ngIf="selectedFileName">
+          {{ selectedFileName }}
+        </div>
+
+      </form>
+
+    </div>
+  </section>
+
+  <!-- RESULT SECTION -->
+  <section class="result-section" *ngIf="uploaded">
+
+    <!-- LEFT -->
+    <div class="skills-column">
+
+      
+      <div class="modern-card missing-card">
+        <h3>Required Skills</h3>
+
+        <div class="skill-tags">
+          <span class="req-tag skill-tag"
+                *ngFor="let skill of requredSkills">
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+      <div class="modern-card missing-card">
+        <h3>Missing Skills</h3>
+
+        <div class="skill-tags">
+          <span class="skill-tag missing"
+                *ngFor="let skill of missingSkills">
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+
+      <div class="modern-card matched-card">
+        <h3>Matched Skills</h3>
+
+        <div class="skill-tags" *ngIf="matchedSkills.length > 0; else nomatch">
+          <span class="skill-tag matched"
+                *ngFor="let skill of matchedSkills">
+            {{ skill }}
+          </span>
+        </div>
+        <ng-template #nomatch>
+          <p>No matched skills found.</p>
+        </ng-template>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="modern-card insights-card">
+
+      <h3>Your Resume Insights</h3>
+
+      <div class="insight-item"
+           *ngFor="let point of keyPoints">
+
+        <div class="dot"></div>
+
+        <p>{{ point }}</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

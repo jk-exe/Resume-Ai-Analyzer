@@ -1,0 +1,66 @@
+<div class="row">
+  <div class="col-3">
+    <div class="card">
+      <div class="card-header bg-primary text-white">Sortlisted</div>
+      <div class="card-body"><i class="fa fa-user-plus"></i>
+&nbsp;<strong>2</strong></div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="card">
+      <div class="card-header bg-primary text-white">Interviewed</div>
+      <div class="card-body"><i class="fa fa-comments"></i>
+&nbsp;<strong>15</strong></div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="card">
+      <div class="card-header bg-primary text-white">Selected</div>
+      <div class="card-body"><i class="fa fa-check-circle"></i>
+&nbsp;<strong>5</strong></div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="card">
+      <div class="card-header bg-primary text-white">Joined</div>
+      <div class="card-body"><i class="fa fa-user-plus"></i>&nbsp;<strong>25</strong></div>
+    </div>
+  </div>
+</div>
+<div class="row mt-5">
+  <div class="col-12">
+  <div class="page-card">
+    <h4>Upcoming Interviews</h4>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Candidate Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Interview Date</th>
+            <th>Interview Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Sample data - replace with actual interview data -->
+          <tr *ngFor="let row of interviewData">
+            <td>{{ row.candidateName }}</td>
+            <td>{{ row.email }}</td>
+            <td>{{ row.mobile }}</td>
+            <td>
+              <i class="fa fa-calendar" aria-hidden="true"></i>&nbsp;
+              {{ row.interviewDate | date:'EEE, dd MMM yyyy' }}
+            </td>
+            <td>
+              <i class="fa fa-clock-o" aria-hidden="true"></i>&nbsp;
+              {{ ((row.interviewDate + 'T' + row.interviewTime) | date:'hh:mm a') || row.interviewTime }}
+            </td>
+          </tr>
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+</div>

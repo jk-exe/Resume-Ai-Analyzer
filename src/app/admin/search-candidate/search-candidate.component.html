@@ -1,0 +1,139 @@
+<form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+<div class="page-card">
+      <div class="container-fluid">
+            <h5>Search Candidate&nbsp;<i class="fas fa-users"></i></h5>
+      <div class="row mt-5">
+            <div class="col-3">
+                  <label for="">Select Job Profile</label>
+                  <select formControlName="job" name="" id="" class="form-control">
+                        <option value="">-- Select Job Profile --</option>
+                        <option *ngFor="let j of jobs;" [value]="j.id">{{j.job_name}}</option>
+                  </select>
+            </div>
+            <div class="col-3">
+                  <label for="">Enter Skills</label>
+                  <input formControlName="skills" type="text" class="form-control" placeholder="Enter skills...">
+            </div>
+            <div class="col-3">
+                  <label for="">Experience (in years)</label>
+                  <input formControlName="experience" type="number" class="form-control" placeholder="Enter experience...">
+            </div>
+            <div class="col-3">
+                  <label for="">&nbsp;</label>
+                  <button type="submit" class="btn btn-primary form-control">Search&nbsp;<i class="fas fa-search"></i></button>
+            </div>
+      </div>
+    </div>
+
+</div>
+</form>
+
+<div class="page-card mt-3" *ngIf="loading">
+  <div class="container-fluid">
+    <div class="alert alert-info mb-0">Searching candidates...</div>
+  </div>
+</div>
+
+<div class="page-card mt-3" *ngIf="searchError && !loading">
+  <div class="container-fluid">
+    <div class="alert alert-warning mb-0">{{ searchError }}</div>
+  </div>
+</div>
+
+<div class="page-card mt-3" *ngIf="searchResults.length > 0">
+  <div class="container-fluid">
+    <div class="table-actions mb-3 d-flex align-items-center justify-content-between">
+      <h5 class="result-title mb-0">Search Results</h5>
+      <button *ngIf="selectedCandidateIds.length > 0" type="button" class="btn btn-success" (click)="selectCandidates()">
+        Shortlist ({{ selectedCandidateIds.length }})
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover search-table">
+        <thead>
+          <tr>
+            <th>
+              <input
+                #selectAllCheckbox
+                type="checkbox"
+                [checked]="isAllSelected()"
+                [indeterminate]="selectedCandidateIds.length > 0 && !isAllSelected()"
+                (change)="toggleSelectAll(selectAllCheckbox.checked)"
+              />
+            </th>
+            <th>SL#</th>
+            <th>Candidate</th>
+            <th>Skills</th>
+            <th>Match</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let candidate of searchResults; let i = index" [class.selected-row]="isSelected(candidate)">
+            <td>
+              <input type="checkbox" [value]="candidate.id" [checked]="isSelected(candidate)" (change)="toggleSelection(candidate)" />
+            </td>
+            <td>{{ i + 1 }}</td>
+            <td>
+              <div class="candidate-cell">
+                <i class="fas fa-user-circle candidate-icon"></i>
+                <div>
+                  <div class="candidate-name">{{ candidate.name }}</div>
+                  <div class="candidate-meta">
+                    <span>{{ candidate.email }}</span>
+                    <span>{{ candidate.mobile }}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <ng-container *ngFor="let skill of getSkillList(candidate.candidateSkills)">
+                <span class="skill-badge">{{ skill }}</span>
+              </ng-container>
+            </td>
+            <td>
+              <span class="match-badge" [ngClass]="{ 'good': candidate.matchPercentage >= 70, 'average': candidate.matchPercentage >= 40 && candidate.matchPercentage < 70, 'low': candidate.matchPercentage < 40 }">
+                {{ candidate.matchPercentage }}%
+              </span>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm btn-outline-primary" (click)="openKeyPoints(candidate)">
+                View details
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="modal-overlay" *ngIf="selectedCandidate" aria-label="Close candidate details" (click)="closeModal()"></button>
+<dialog class="modal-window" *ngIf="selectedCandidate" open>
+  <div class="modal-header">
+    <div>
+      <h5>{{ selectedCandidate.name }}</h5>
+      <small>{{ selectedCandidate.email }} · {{ selectedCandidate.mobile }}</small>
+    </div>
+    <button type="button" class="close-button" (click)="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <p class="modal-subtitle">Matched skills</p>
+    <div class="skill-badge-row">
+      <ng-container *ngIf="getSkillList(selectedCandidate.matchedSkills).length > 0; else noMatchedSkills">
+        <span *ngFor="let skill of getSkillList(selectedCandidate.matchedSkills)" class="skill-badge matched">
+          {{ skill }}
+        </span>
+      </ng-container>
+      <ng-template #noMatchedSkills>
+        <span class="skill-badge neutral">No matched skills available</span>
+      </ng-template>
+    </div>
+
+    <p class="modal-subtitle mt-4">Key points</p>
+    <pre>{{ selectedCandidate.keyPoints }}</pre>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+  </div>
+</dialog>

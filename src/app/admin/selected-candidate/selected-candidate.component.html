@@ -1,0 +1,311 @@
+<!-- 
+<div class="page-card mt-3" *ngIf="loading">
+  <div class="container-fluid">
+    <div class="alert alert-info mb-0">Searching candidates...</div>
+  </div>
+</div>
+
+<div class="page-card mt-3" *ngIf="searchError && !loading">
+  <div class="container-fluid">
+    <div class="alert alert-warning mb-0">{{ searchError }}</div>
+  </div>
+</div>
+
+<div class="page-card mt-3" *ngIf="searchResults.length > 0">
+  <div class="container-fluid">
+    <div class="table-actions mb-3 d-flex align-items-center justify-content-between">
+      <h5 class="result-title mb-0">Sortlisted Candidates</h5>
+      <button *ngIf="selectedCandidateIds.length > 0" type="button" class="btn btn-success" (click)="selectCandidates()">
+        Shortlist ({{ selectedCandidateIds.length }})
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover search-table">
+        <thead>
+          <tr>
+            <th>
+              <input
+                #selectAllCheckbox
+                type="checkbox"
+                [checked]="isAllSelected()"
+                [indeterminate]="selectedCandidateIds.length > 0 && !isAllSelected()"
+                (change)="toggleSelectAll(selectAllCheckbox.checked)"
+              />
+            </th>
+            <th>SL#</th>
+            <th>Candidate</th>
+            <th>Math Skills</th>
+            <th>Match%</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let candidate of searchResults; let i = index" [class.selected-row]="isSelected(candidate)">
+            <td>
+              <input type="checkbox" [value]="candidate.id" [checked]="isSelected(candidate)" (change)="toggleSelection(candidate)" />
+            </td>
+            <td>{{ i + 1 }}</td>
+            <td>
+              <div class="candidate-cell">
+                <i class="fas fa-user-circle candidate-icon"></i>
+                <div>
+                  <div class="candidate-name">{{ candidate.name }}</div>
+                  <div class="candidate-meta">
+                    <span>{{ candidate.email }}</span>
+                    <span>{{ candidate.mobile }}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <ng-container *ngFor="let skill of getSkillList(candidate.matchedSkills)">
+                <span class="skill-badge">{{ skill }}</span>
+              </ng-container>
+            </td>
+            <td>
+              <span class="match-badge" [ngClass]="{ 'good': candidate.matchPercent >= 70, 'average': candidate.matchPercent >= 40 && candidate.matchPercent < 70, 'low': candidate.matchPercent < 40 }">
+                {{ candidate.matchPercent }}%
+              </span>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm btn-outline-primary" (click)="openKeyPoints(candidate)">
+                View details
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="modal-overlay" *ngIf="selectedCandidate" aria-label="Close candidate details" (click)="closeModal()"></button>
+<dialog class="modal-window" *ngIf="selectedCandidate" open>
+  <div class="modal-header">
+    <div>
+      <h5>{{ selectedCandidate.name }}</h5>
+      <small>{{ selectedCandidate.email }} · {{ selectedCandidate.mobile }}</small>
+    </div>
+    <button type="button" class="close-button" (click)="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <p class="modal-subtitle">Matched skills</p>
+    <div class="skill-badge-row">
+      <ng-container *ngIf="getSkillList(selectedCandidate.matchedSkills).length > 0; else noMatchedSkills">
+        <span *ngFor="let skill of getSkillList(selectedCandidate.matchedSkills)" class="skill-badge matched">
+          {{ skill }}
+        </span>
+      </ng-container>
+      <ng-template #noMatchedSkills>
+        <span class="skill-badge neutral">No matched skills available</span>
+      </ng-template>
+    </div>
+
+    <p class="modal-subtitle mt-4">Key points</p>
+    <pre>{{ selectedCandidate.keyPoints }}</pre>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+  </div>
+</dialog> -->
+
+<div class="page-card mt-3" *ngIf="loading">
+  <div class="container-fluid">
+    <div class="alert alert-info mb-0">Searching candidates...</div>
+  </div>
+</div>
+
+<div class="page-card mt-3" *ngIf="searchError && !loading">
+  <div class="container-fluid">
+    <div class="alert alert-warning mb-0">{{ searchError }}</div>
+  </div>
+</div>
+
+<div class="page-card mt-3" *ngIf="searchResults.length > 0">
+  <div class="container-fluid">
+    <div class="table-actions mb-3 d-flex align-items-center justify-content-between">
+      <h5 class="result-title mb-0">Sortlisted Candidates</h5>
+      <button *ngIf="selectedCandidateIds.length > 0" type="button" class="btn btn-success" (click)="selectCandidates()">
+        Select For Interview ({{ selectedCandidateIds.length }})
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover search-table">
+        <thead>
+          <tr>
+            <th>
+              <input
+                #selectAllCheckbox
+                type="checkbox"
+                [checked]="isAllSelected()"
+                [indeterminate]="selectedCandidateIds.length > 0 && !isAllSelected()"
+                (change)="toggleSelectAll(selectAllCheckbox.checked)"
+              />
+            </th>
+            <th>SL#</th>
+            <th>Candidate</th>
+            <th>Math Skills</th>
+            <th>Match%</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let candidate of searchResults; let i = index" [class.selected-row]="isSelected(candidate)">
+            <td>
+              <input type="checkbox" [value]="candidate.id" [checked]="isSelected(candidate)" (change)="toggleSelection(candidate)" />
+            </td>
+            <td>{{ i + 1 }}</td>
+            <td>
+              <div class="candidate-cell">
+                <i class="fas fa-user-circle candidate-icon"></i>
+                <div>
+                  <div class="candidate-name">{{ candidate.candidateName }}</div>
+                  <div class="candidate-meta">
+                    <span>{{ candidate.email }}</span>
+                    <span>{{ candidate.mobile }}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <ng-container *ngFor="let skill of getSkillList(candidate.matchedSkills)">
+                <span class="skill-badge">{{ skill }}</span>
+              </ng-container>
+            </td>
+            <td>
+              <span class="match-badge" [ngClass]="{ 'good': candidate.matchPercent >= 70, 'average': candidate.matchPercent >= 40 && candidate.matchPercent < 70, 'low': candidate.matchPercent < 40 }">
+                {{ candidate.matchPercent }}%
+              </span>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm btn-outline-primary" (click)="openKeyPoints(candidate)">
+                View details
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="modal-overlay" *ngIf="selectedCandidate" aria-label="Close candidate details" (click)="closeModal()"></button>
+<dialog class="modal-window" *ngIf="selectedCandidate" open>
+  <div class="modal-header">
+    <div>
+      <h5>{{ selectedCandidate.name }}</h5>
+      <small>{{ selectedCandidate.email }} · {{ selectedCandidate.mobile }}</small>
+    </div>
+    <button type="button" class="close-button" (click)="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <p class="modal-subtitle">Matched skills</p>
+    <div class="skill-badge-row">
+      <ng-container *ngIf="getSkillList(selectedCandidate.matchedSkills).length > 0; else noMatchedSkills">
+        <span *ngFor="let skill of getSkillList(selectedCandidate.matchedSkills)" class="skill-badge matched">
+          {{ skill }}
+        </span>
+      </ng-container>
+      <ng-template #noMatchedSkills>
+        <span class="skill-badge neutral">No matched skills available</span>
+      </ng-template>
+    </div>
+
+    <p class="modal-subtitle mt-4">Key points</p>
+    <pre>{{ selectedCandidate.keyPoints }}</pre>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+  </div>
+</dialog>
+
+<button type="button" class="modal-overlay" *ngIf="showScheduleModal" aria-label="Close schedule interview" (click)="closeScheduleModal()"></button>
+<dialog class="modal-window schedule-modal" *ngIf="showScheduleModal" open>
+  <div class="modal-header">
+    <div>
+      <h5>Schedule Interview</h5>
+      <small>Review selected candidates and set interview date</small>
+    </div>
+    <button type="button" class="close-button" (click)="closeScheduleModal()">×</button>
+  </div>
+  <div class="modal-body schedule-modal-body">
+    <div class="selected-candidates-panel">
+      <h6 class="panel-heading">Selected Candidates</h6>
+      <div class="candidate-summary" *ngFor="let candidate of selectedCandidatesForSchedule; let i = index">
+        <div class="candidate-summary-header">
+          <span class="candidate-name">{{ candidate.candidateName || candidate.name }}</span>
+          <span class="match-badge" [ngClass]="{ 'good': candidate.matchPercent >= 70, 'average': candidate.matchPercent >= 40 && candidate.matchPercent < 70, 'low': candidate.matchPercent < 40 }">
+            {{ candidate.matchPercent }}%
+          </span>
+        </div>
+        <div class="candidate-meta">
+          <div>{{ candidate.email }}</div>
+          <div>{{ candidate.mobile }}</div>
+        </div>
+        <div class="skill-badge-row">
+          <span *ngFor="let skill of getSkillList(candidate.matchedSkills)" class="skill-badge matched">{{ skill }}</span>
+        </div>
+
+        <div class="schedule-input-row">
+          <div class="form-group">
+            <label class="form-label" for="interviewDate-{{ i }}">Interview Date</label>
+            <input
+              id="interviewDate-{{ i }}"
+              type="date"
+              class="form-control"
+              [value]="interviewScheduleMap[getCandidateId(candidate)]?.date || ''"
+              (input)="setScheduleDate(candidate, $any($event.target).value)"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="interviewTime-{{ i }}">Interview Time</label>
+            <input
+              id="interviewTime-{{ i }}"
+              type="time"
+              class="form-control"
+              [value]="interviewScheduleMap[getCandidateId(candidate)]?.time || ''"
+              (input)="setScheduleTime(candidate, $any($event.target).value)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule-preview" *ngIf="showSchedulePreview">
+      <h6 class="panel-heading">Schedule Preview</h6>
+      <div class="table-responsive preview-full">
+        <table class="table table-bordered preview-table w-100">
+          <thead>
+            <tr>
+              <th>Resume ID</th>
+              <th>Candidate</th>
+              <th>Email</th>
+              <th>Date</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of interviewSchedulePreview">
+              <td>{{ item.resumeId || 'N/A' }}</td>
+              <td>{{ item.candidateName }}</td>
+              <td>{{ item.email }}</td>
+              <td>{{ item.interviewDate }}</td>
+              <td>{{ item.interviewTime }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer schedule-footer">
+    <div style="flex:1"></div>
+    <div style="flex:1">
+      <button *ngIf="!showSchedulePreview" type="button" class="btn btn-primary w-100" (click)="scheduleInterview()" [disabled]="!allSchedulesValid()">
+        Confirm Schedule
+      </button>
+      <button *ngIf="showSchedulePreview" type="button" class="btn btn-success w-100" (click)="submitSchedule()">
+        Submit Schedule
+      </button>
+    </div>
+  </div>
+</dialog>

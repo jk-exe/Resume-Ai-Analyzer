@@ -1,0 +1,26 @@
+<header class="header">
+  <div class="header-nav container-fluid">
+    <div class="header-center">
+      <span class="navbar-brand mb-0 h1">{{ title }}</span>
+    </div>
+
+    <div class="header-right">
+      <a routerLink="/login" class="header-login-btn" *ngIf="!showUser">Login</a>
+      <div class="user-dropdown" *ngIf="showUser">
+        <button class="header-profile-btn">
+          <span class="user-name">{{ userData.name }}</span>
+          <img src="/assets/user.png" alt="Profile Image" class="header-profile-img">
+          <i class="dropdown-arrow">▼</i>
+        </button>
+        <div class="dropdown-menu">
+          <a routerLink="/profile" class="dropdown-item">
+            <span class="dropdown-icon">👤</span> Profile
+          </a>
+          <button class="dropdown-item logout-item" (click)="logout()">
+            <span class="dropdown-icon">🚪</span> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

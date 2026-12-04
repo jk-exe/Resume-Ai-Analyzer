@@ -1,0 +1,33 @@
+
+.admin-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-sidebar a {
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 10px;
+  transition: all .3s;
+  text-decoration: none;
+}
+
+.admin-sidebar a:hover {
+  background: #334155;
+  color: white;
+}
+
+.admin-sidebar a.active {
+  background: #2563eb;
+  color: white;
+}
+.admin-sidebar {
+  width: 260px;
+  background: #1e293b;
+  color: white;
+  border-right: none;
+  height: 100%;
+  padding: 20px;
+}

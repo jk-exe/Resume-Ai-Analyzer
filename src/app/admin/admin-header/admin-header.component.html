@@ -1,0 +1,42 @@
+<header class="admin-header">
+  <div class="brand">
+    <span class="logo">⚡</span>
+    <span>Admin Panel</span>
+  </div>
+
+  <div class="header-right">
+    <nav class="admin-nav">
+      <a routerLink="/admin/dashboard">Dashboard</a>
+      <a routerLink="/">Website</a>
+    </nav>
+
+    <div class="user-menu" (click)="showMenu = !showMenu">
+      <div class="user-info">
+        <div class="avatar">
+          {{ userName?.charAt(0)?.toUpperCase() }}
+        </div>
+
+        <div class="user-details">
+          <span class="name">{{ userName }}</span>
+          <small>Administrator</small>
+        </div>
+
+        <span class="arrow">▼</span>
+      </div>
+
+      <div class="dropdown" *ngIf="showMenu">
+        <a routerLink="/admin/profile">
+          <i class="bi bi-person"></i> Profile
+        </a>
+
+        <a routerLink="/admin/settings">
+          <i class="bi bi-gear"></i> Settings
+        </a>
+
+        <button (click)="logout()">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

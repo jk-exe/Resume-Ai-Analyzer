@@ -1,0 +1,217 @@
+<div class="container-fluid" style="height: calc(100vh - 96px);">
+  <div class="row h-100">
+    <!-- Left Side - Banner -->
+    <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center bg-gradient-primary text-white">
+      <div class="text-center p-5">
+        <div class="mb-4">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="currentColor" class="mb-3">
+            <path d="M20,8H4V6H20M20,10H4V20H20M20,2H4C2.9,2 2,2.9 2,4V20C2,21.1 2.9,22 4,22H20C21.1,22 22,21.1 22,20V4C22,2.9 21.1,2 20,2Z"/>
+          </svg>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Verify Your Identity</h1>
+        <p class="lead mb-4">Secure your account by verifying your email and mobile number with one-time passwords (OTP)</p>
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="d-flex align-items-center">
+              <i class="fas fa-shield-alt text-warning me-3 fs-5"></i>
+              <span>Enhanced security</span>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="d-flex align-items-center">
+              <i class="fas fa-lock text-warning me-3 fs-5"></i>
+              <span>Two-factor verification</span>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="d-flex align-items-center">
+              <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+              <span>Quick verification</span>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="d-flex align-items-center">
+              <i class="fas fa-star text-warning me-3 fs-5"></i>
+              <span>Protect your account</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side - Verification Forms -->
+    <div class="col-lg-6 d-flex align-items-center justify-content-center bg-light">
+      <div class="w-100 p-4" style="max-width: 500px;">
+        <div class="text-center mb-4">
+          <a routerLink="/resume/home" class="btn-home-link d-block mb-3">← Back</a>
+          <h2 class="fw-bold text-dark">Verify Your Account</h2>
+          <p class="text-muted">Complete verification to unlock all features</p>
+        </div>
+
+        <!-- Combined Verification Block -->
+        <div class="verification-card p-4 border rounded-3 bg-white shadow-sm">
+
+          <!-- Email Verification Row -->
+          <form [formGroup]="emailForm" class="verification-section">
+            <div class="d-flex align-items-center mb-3">
+              <div class="verification-icon email-icon me-3">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold">Email Verification</h6>
+                <small class="text-muted">Verify your email address</small>
+              </div>
+            </div>
+
+            <label for="emailInput" class="form-label text-dark fw-500">Email Address</label>
+            <div class="input-group input-group-lg mb-2">
+              <input
+                id="emailInput"
+                type="email"
+                class="form-control"
+                placeholder="Enter your email"
+                formControlName="email"
+                [readonly]="emailVerified || emailOtpSent"
+              />
+              <button
+                type="button"
+                class="btn btn-inline-verify"
+                [ngClass]="emailVerified ? 'btn-success' : 'btn-primary'"
+                [disabled]="emailForm.get('email')?.invalid || emailVerified || emailOtpSent"
+                (click)="sendEmailOtp()"
+              >
+                <span *ngIf="emailVerified"><i class="fas fa-check"></i> Verified</span>
+                <span *ngIf="!emailVerified && !emailOtpSent">Verify</span>
+                <span *ngIf="!emailVerified && emailOtpSent">Sent</span>
+              </button>
+            </div>
+            <small class="text-muted d-block mb-3" *ngIf="!emailVerified && !emailOtpSent">We'll send you a code</small>
+            <small class="text-success d-block mb-3" *ngIf="emailVerified">✓ Email verified successfully</small>
+
+            <!-- Email OTP - shown after verify clicked -->
+            <div class="otp-section mt-2" *ngIf="emailOtpSent && !emailVerified">
+              <label for="emailOtpInput" class="form-label text-dark fw-500">Enter OTP</label>
+              <div class="input-group input-group-lg mb-2">
+                <input
+                  id="emailOtpInput"
+                  type="text"
+                  class="form-control text-center"
+                  placeholder="000000"
+                  formControlName="otp"
+                  maxlength="6"
+                />
+                <button
+                  type="button"
+                  class="btn btn-inline-verify btn-success"
+                  [disabled]="emailForm.get('otp')?.invalid"
+                  (click)="verifyEmailOtp()"
+                >
+                  Submit
+                </button>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">6-digit code sent to your email</small>
+                <small class="text-warning" *ngIf="emailOtpTimer > 0">
+                  Resend in {{ emailOtpTimer }}s
+                </small>
+                <button
+                  type="button"
+                  class="btn btn-link btn-sm text-primary p-0"
+                  *ngIf="emailOtpTimer === 0"
+                  (click)="sendEmailOtp()"
+                >
+                  Resend OTP
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <hr class="my-4" />
+
+          <!-- Mobile Verification Row -->
+          <form [formGroup]="mobileForm" class="verification-section">
+            <div class="d-flex align-items-center mb-3">
+              <div class="verification-icon mobile-icon me-3">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold">Mobile Verification</h6>
+                <small class="text-muted">Verify your phone number</small>
+              </div>
+            </div>
+
+            <label for="mobileInput" class="form-label text-dark fw-500">Mobile Number</label>
+            <div class="input-group input-group-lg mb-2">
+              <span class="input-group-text bg-white">+91</span>
+              <input
+                id="mobileInput"
+                type="tel"
+                class="form-control"
+                placeholder="9876543210"
+                formControlName="mobile"
+                pattern="[0-9]{10}"
+                [readonly]="mobileVerified || mobileOtpSent"
+              />
+              <button
+                type="button"
+                class="btn btn-inline-verify"
+                [ngClass]="mobileVerified ? 'btn-success' : 'btn-primary'"
+                [disabled]="mobileForm.get('mobile')?.invalid || mobileVerified || mobileOtpSent"
+                (click)="sendMobileOtp()"
+              >
+                <span *ngIf="mobileVerified"><i class="fas fa-check"></i> Verified</span>
+                <span *ngIf="!mobileVerified && !mobileOtpSent">Verify</span>
+                <span *ngIf="!mobileVerified && mobileOtpSent">Sent</span>
+              </button>
+            </div>
+            <small class="text-muted d-block mb-3" *ngIf="!mobileVerified && !mobileOtpSent">Enter 10-digit number</small>
+            <small class="text-success d-block mb-3" *ngIf="mobileVerified">✓ Mobile verified successfully</small>
+
+            <!-- Mobile OTP - shown after verify clicked -->
+            <div class="otp-section mt-2" *ngIf="mobileOtpSent && !mobileVerified">
+              <label for="mobileOtpInput" class="form-label text-dark fw-500">Enter OTP</label>
+              <div class="input-group input-group-lg mb-2">
+                <input
+                  id="mobileOtpInput"
+                  type="text"
+                  class="form-control text-center"
+                  placeholder="000000"
+                  formControlName="otp"
+                  maxlength="6"
+                />
+                <button
+                  type="button"
+                  class="btn btn-inline-verify btn-success"
+                  [disabled]="mobileForm.get('otp')?.invalid"
+                  (click)="verifyMobileOtp()"
+                >
+                  Submit
+                </button>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">6-digit code sent to your mobile</small>
+                <small class="text-warning" *ngIf="mobileOtpTimer > 0">
+                  Resend in {{ mobileOtpTimer }}s
+                </small>
+                <button
+                  type="button"
+                  class="btn btn-link btn-sm text-primary p-0"
+                  *ngIf="mobileOtpTimer === 0"
+                  (click)="sendMobileOtp()"
+                >
+                  Resend OTP
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Success Message -->
+        <div class="alert alert-success mt-4" *ngIf="emailVerified && mobileVerified" role="alert">
+          <i class="fas fa-check-circle me-2"></i>
+          <strong>All set!</strong> Your account is now fully verified.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
